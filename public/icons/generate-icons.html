@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Extension Icons</title>
+    <style>
+        .icon {
+            margin: 10px;
+            border-radius: 20%;
+            background: #2B8C5F;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+        .icon-16 { width: 16px; height: 16px; font-size: 8px; }
+        .icon-48 { width: 48px; height: 48px; font-size: 24px; }
+        .icon-128 { width: 128px; height: 128px; font-size: 64px; }
+    </style>
+</head>
+<body>
+    <h3>Right-click each icon and "Save Image As..." to save as PNG</h3>
+    <div class="icon icon-16">📎</div>
+    <div class="icon icon-48">📎</div>
+    <div class="icon icon-128">📎</div>
+    
+    <script>
+        // Convert divs to canvas and download as PNG
+        function downloadIcon(size) {
+            const icon = document.querySelector('.icon-' + size);
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Draw green rounded square
+            ctx.fillStyle = '#2B8C5F';
+            ctx.roundRect(0, 0, size, size, size * 0.2);
+            ctx.fill();
+            
+            // Draw white bookmark/clip symbol
+            ctx.fillStyle = 'white';
+            ctx.font = (size * 0.5) + 'px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('📎', size/2, size * 0.7);
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = size + '.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Add click handlers
+        document.querySelector('.icon-16').onclick = () => downloadIcon(16);
+        document.querySelector('.icon-48').onclick = () => downloadIcon(48);
+        document.querySelector('.icon-128').onclick = () => downloadIcon(128);
+    </script>
+</body>
+</html>

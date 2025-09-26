@@ -1,0 +1,11 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Green rounded square background -->
+  <rect width="128" height="128" rx="24" ry="24" fill="#2B8C5F"/>
+  
+  <!-- White bookmark/clip icon -->
+  <path d="M32 24 C28 24 24 28 24 32 L24 104 L64 84 L104 104 L104 32 C104 28 100 24 96 24 Z" fill="white"/>
+  
+  <!-- Recipe accent - small chef hat or utensil -->
+  <circle cx="64" cy="50" r="8" fill="#2B8C5F"/>
+  <rect x="60" y="58" width="8" height="16" fill="#2B8C5F"/>
+</svg>
